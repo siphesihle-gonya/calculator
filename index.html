@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-wrapper">
+        <div class="calculator-container">
+            <table class="calculator-grid">
+                <tr>
+                    <td colspan="4">
+                        <input type="text" id="inputBox" value="0" readonly class="calculator-display" placeholder="0">
+                    </td>
+                </tr>
+                <tr>
+                    <td onclick="digitPressed('7')" class="digitBtn">7</td>
+                    <td onclick="digitPressed('8')" class="digitBtn">8</td>
+                    <td onclick="digitPressed('9')" class="digitBtn">9</td>
+                    <td onclick="operatorPressed('*')" class="btn-operator">*</td>
+                </tr>
+                <tr>
+                    <td onclick="digitPressed('4')" class="digitBtn">4</td>
+                    <td onclick="digitPressed('5')" class="digitBtn">5</td>
+                    <td onclick="digitPressed('6')" class="digitBtn">6</td>
+                    <td onclick="operatorPressed('-')" class="btn-operator">-</td>
+                </tr>
+                <tr>
+                    <td onclick="digitPressed('1')" class="digitBtn">1</td>
+                    <td onclick="digitPressed('2')" class="digitBtn">2</td>
+                    <td onclick="digitPressed('3')" class="digitBtn">3</td>
+                    <td onclick="operatorPressed('+')" class="btn-operator">+</td>
+                </tr>
+                <tr>
+                    <td onclick="digitPressed('0')" class="digitBtn" colspan="2">0</td>
+                    <td onclick="ACPressed()" class="ACBtn">AC</td>
+                    <td onclick="operatorPressed('/')" class="btn-operator">/</td>
+                </tr>
+                <tr>
+                    <td colspan="4" onclick="equalsBtnPressed()" class="btn-equals">=</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        var newLine = true;
+        var currOperator; 
+        var value1;
+        var result;
+
+        function digitPressed(value) {
+            if (newLine) {
+                document.getElementById("inputBox").value = value;
+                newLine = false;
+            } else {
+                var curr = document.getElementById("inputBox").value;
+                document.getElementById("inputBox").value = curr + value;
+            }
+        }
+
+        function ACPressed() {
+            document.getElementById("inputBox").value = "0";
+            newLine = true;
+        }
+
+        function operatorPressed(operator) {
+            currOperator = operator;
+            value1 = parseFloat(document.getElementById("inputBox").value);
+            newLine = true;
+        }      
+
+        function equalsBtnPressed() {
+            var currentValue = parseFloat(document.getElementById("inputBox").value);
+            if (currOperator == '+') {
+                result = value1 + currentValue;
+            } else if (currOperator == '-') {
+                result = value1 - currentValue;
+            } else if (currOperator == '*') {
+                result = value1 * currentValue;
+            } else if (currOperator == '/') {
+                if (currentValue === 0) {
+                    alert("Cannot divide by zero");
+                    return;
+                }
+                result = value1 / currentValue;
+            }
+            document.getElementById("inputBox").value = result;
+            newLine = true;
+        }
+    </script>
+</body>
+</html>
